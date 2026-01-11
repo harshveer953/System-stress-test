@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM STRESS TEST</title>
+   <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>SYSTEM STRESS TEST</h1>
+            <div class="subtitle">AUTONOMOUS DIAGNOSTICS PLATFORM v3.7.2</div>
+        </div>
+
+        <!-- PAGE 1: SYSTEM ONLINE -->
+        <div id="page1" class="page active">
+            <div class="terminal" id="bootTerminal">
+                <div class="boot-line ok" style="animation-delay: 0s;">Initializing core systems...</div>
+                <div class="boot-line ok" style="animation-delay: 0.3s;">Loading neural network modules...</div>
+                <div class="boot-line ok" style="animation-delay: 0.6s;">Establishing quantum processors...</div>
+                <div class="boot-line info" style="animation-delay: 0.9s;">Running self-diagnostics...</div>
+                <div class="boot-line ok" style="animation-delay: 1.2s;">Memory banks: OPERATIONAL</div>
+                <div class="boot-line ok" style="animation-delay: 1.5s;">Data streams: SYNCHRONIZED</div>
+                <div class="boot-line ok" style="animation-delay: 1.8s;">Security protocols: ACTIVE</div>
+                <div class="boot-line ok" style="animation-delay: 2.1s;">All systems: ONLINE</div>
+                <div class="boot-line info" style="animation-delay: 2.4s;">Ready for stress testing...</div>
+            </div>
+            <button class="btn btn-center" onclick="goToTests()">RUN DIAGNOSTIC TESTS</button>
+        </div>
+
+        <!-- PAGE 2: TEST MODULES -->
+        <div id="page2" class="page">
+            <div class="terminal">
+                <h2 style="margin-bottom: 20px; color: #00ff00;">AVAILABLE TEST MODULES</h2>
+                
+                <div class="test-module" onclick="runTest(0)">
+                    <span class="test-status status-idle" id="status0">IDLE</span>
+                    <h3>CPU STRESS ANALYSIS</h3>
+                    <p>Tests processor performance under extreme load conditions</p>
+                    <div class="progress-bar" id="progress0">
+                        <div class="progress-fill" id="fill0"></div>
+                    </div>
+                </div>
+
+                <div class="test-module" onclick="runTest(1)">
+                    <span class="test-status status-idle" id="status1">IDLE</span>
+                    <h3>MEMORY INTEGRITY CHECK</h3>
+                    <p>Verifies data retention and allocation efficiency</p>
+                    <div class="progress-bar" id="progress1">
+                        <div class="progress-fill" id="fill1"></div>
+                    </div>
+                </div>
+
+                <div class="test-module" onclick="runTest(2)">
+                    <span class="test-status status-idle" id="status2">IDLE</span>
+                    <h3>NETWORK LATENCY SCAN</h3>
+                    <p>Analyzes connection stability and response times</p>
+                    <div class="progress-bar" id="progress2">
+                        <div class="progress-fill" id="fill2"></div>
+                    </div>
+                </div>
+
+                <div class="test-module" onclick="runTest(3)">
+                    <span class="test-status status-idle" id="status3">IDLE</span>
+                    <h3>SECURITY PROTOCOL AUDIT</h3>
+                    <p>Evaluates encryption and firewall effectiveness</p>
+                    <div class="progress-bar" id="progress3">
+                        <div class="progress-fill" id="fill3"></div>
+                    </div>
+                </div>
+
+                <div class="test-module" onclick="runTest(4)">
+                    <span class="test-status status-idle" id="status4">IDLE</span>
+                    <h3>THERMAL REGULATION TEST</h3>
+                    <p>Monitors cooling systems and temperature thresholds</p>
+                    <div class="progress-bar" id="progress4">
+                        <div class="progress-fill" id="fill4"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <button class="nav-btn" onclick="showPage(1)">← BACK</button>
+                <button class="btn" onclick="goToReport()" style="margin: 10px 5px;">VIEW FINAL REPORT</button>
+            </div>
+        </div>
+
+        <!-- PAGE 3: FINAL REPORT -->
+        <div id="page3" class="page">
+            <div class="terminal">
+                <h2 style="margin-bottom: 20px; color: #00ff00; text-align: center;">DIAGNOSTIC REPORT</h2>
+                
+                <div class="disclaimer">
+                    <strong>NOTICE:</strong> This is a frontend-only simulation. All test results are randomly generated for demonstration purposes. No actual system testing is performed.
+                </div>
+
+                <div class="report-grid">
+                    <div class="report-card success">
+                        <h3 id="passCount">0</h3>
+                        <p>TESTS PASSED</p>
+                    </div>
+                    <div class="report-card warning">
+                        <h3 id="warnCount">0</h3>
+                        <p>WARNINGS</p>
+                    </div>
+                    <div class="report-card success">
+                        <h3 id="uptime">99.7%</h3>
+                        <p>SYSTEM UPTIME</p>
+                    </div>
+                    <div class="report-card success">
+                        <h3 id="efficiency">94%</h3>
+                        <p>EFFICIENCY</p>
+                    </div>
+                </div>
+
+                <div style="background: #111; border: 1px solid #333; padding: 20px; margin-top: 20px; border-radius: 4px;">
+                    <h3 style="color: #00ff00; margin-bottom: 15px;">SYSTEM STATUS</h3>
+                    <p style="color: #888; line-height: 1.6;">
+                        All critical systems are functioning within normal parameters. 
+                        Minor optimizations recommended for thermal regulation. 
+                        Security protocols show excellent performance. 
+                        Overall system health: <span style="color: #00ff00; font-weight: bold;">EXCELLENT</span>
+                    </p>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <button class="nav-btn" onclick="showPage(2)">← BACK TO TESTS</button>
+                <button class="btn" onclick="resetSystem()" style="margin: 10px 5px;">RESET SYSTEM</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./main.js">
+        
+    </script>
+</body>
+</html>
